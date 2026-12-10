@@ -8,12 +8,12 @@
       content="Salah Ihlasa — Frontend and PHP Web Developer portfolio. Responsive websites, dashboards and web applications."
     />
     <meta name="theme-color" content="#071116" />
-    <title    <title>Salah Ihlasa | Web Developer</title>
+    <title>Salah Ihlasa | Web Developer</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&family=Tajawal:wght@400;500;700&display=swap"
       rel="stylesheet"
     />
     <link
@@ -25,6 +25,12 @@
     <script>
       document.documentElement.classList.add("js");
       (function () {
+        var lang = "en";
+        try {
+          if (localStorage.getItem("lang") === "ar") lang = "ar";
+        } catch (e) {}
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
         try {
           const saved = localStorage.getItem("theme");
           const prefersLight = window.matchMedia(
@@ -39,7 +45,7 @@
     </script>
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
 
     <header class="header" id="header">
       <div class="container nav-wrapper">
@@ -49,27 +55,34 @@
 
         <nav class="nav" id="nav" aria-label="Main navigation">
           <ul>
-            <li><a class="nav-link active" href="#home">Home</a></li>
-            <li><a class="nav-link" href="#about">About</a></li>
-            <li><a class="nav-link" href="#skills">Skills</a></li>
-            <li><a class="nav-link" href="#services">Services</a></li>
-            <li><a class="nav-link" href="#projects">Work</a></li>
-            <li><a class="nav-link" href="#contact">Contact</a></li>
+            <li><a class="nav-link active" href="#home" data-i18n="nav.home">Home</a></li>
+            <li><a class="nav-link" href="#about" data-i18n="nav.about">About</a></li>
+            <li><a class="nav-link" href="#skills" data-i18n="nav.skills">Skills</a></li>
+            <li><a class="nav-link" href="#services" data-i18n="nav.services">Services</a></li>
+            <li><a class="nav-link" href="#projects" data-i18n="nav.work">Work</a></li>
+            <li><a class="nav-link" href="#contact" data-i18n="nav.contact">Contact</a></li>
           </ul>
         </nav>
 
         <div class="nav-actions">
           <button
+            class="lang-btn"
+            id="langToggle"
+            type="button"
+            data-i18n="lang.toggle"
+          >عربي</button>
+          <button
             class="icon-btn theme-toggle"
             id="themeToggle"
             type="button"
+            data-i18n-aria="theme.label"
             aria-label="Switch theme"
           >
             <i class="fa-solid fa-sun" aria-hidden="true"></i>
             <i class="fa-solid fa-moon" aria-hidden="true"></i>
           </button>
           <a class="nav-cta" href="#contact"
-            >Let's Talk
+            ><span data-i18n="nav.cta">Let's Talk</span>
             <i
               class="fa-solid fa-arrow-up-right-from-square"
               aria-hidden="true"
@@ -101,14 +114,15 @@
           <div class="hero-grid">
             <div class="hero-content">
               <span class="badge reveal"
-                ><span class="dot" aria-hidden="true"></span> Available for
-                freelance & junior roles</span
+                ><span class="dot" aria-hidden="true"></span>
+                <span data-i18n="hero.badge">Available for freelance &amp; junior roles</span></span
               >
 
               <h1
                 class="hero-title reveal"
                 id="heroTitle"
                 style="--delay: 0.1s"
+                data-i18n-html="hero.title"
               >
                 Hi, I'm <span class="gradient-text">Salah Al-den Ihlasa</span>
               </h1>
@@ -121,7 +135,7 @@
                 >
               </p>
 
-              <p class="hero-text reveal" style="--delay: 0.3s">
+              <p class="hero-text reveal" style="--delay: 0.3s" data-i18n="hero.text">
                 I build responsive, clean and interactive websites with HTML,
                 CSS and JavaScript — and connect real projects to PHP and MySQL
                 when they need a backend.
@@ -129,10 +143,10 @@
 
               <div class="hero-buttons reveal" style="--delay: 0.4s">
                 <a class="btn btn-primary" href="#contact"
-                  >Get in Touch
+                  ><span data-i18n="hero.cta1">Get in Touch</span>
                   <i class="fa-solid fa-arrow-right" aria-hidden="true"></i
                 ></a>
-                <a class="btn btn-outline" href="#projects">View My Work</a>
+                <a class="btn btn-outline" href="#projects" data-i18n="hero.cta2">View My Work</a>
               </div>
 
               <div
@@ -150,13 +164,15 @@
                 ></a>
                 <a
                   class="social-link"
-                  href="mailto:your-salahahlasa69@gmail.com"
+                  href="mailto:salahahlasa69@gmail.com"
                   aria-label="Email"
                   ><i class="fa-solid fa-envelope" aria-hidden="true"></i
                 ></a>
                 <a
                   class="social-link"
-                  href="https://www.linkedin.com/in/progr-salah-alden-863206400?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"
+                  href="https://www.linkedin.com/in/progr-salah-alden-863206400"
+                  target="_blank"
+                  rel="noopener"
                   aria-label="LinkedIn"
                   ><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i
                 ></a>
@@ -173,17 +189,18 @@
                   <div class="avatar-inner">
                     <img
                       src="images/parson.jpeg"
-                      alt="Salah Ihlasa placeholder profile image"
+                      alt="Salah Ihlasa profile image"
+                      data-i18n-alt="hero.avatarAlt"
                     />
                   </div>
                 </div>
                 <div class="floating-card card-top" aria-hidden="true">
                   <i class="fa-solid fa-code"></i>
-                  <span>Clean Code</span>
+                  <span data-i18n="hero.card1">Clean Code</span>
                 </div>
                 <div class="floating-card card-bottom" aria-hidden="true">
                   <i class="fa-solid fa-mobile-screen-button"></i>
-                  <span>Responsive</span>
+                  <span data-i18n="hero.card2">Responsive</span>
                 </div>
               </div>
             </div>
@@ -191,7 +208,7 @@
         </div>
 
         <a class="scroll-cue" href="#about" aria-label="Scroll to about">
-          <span>Scroll to explore</span>
+          <span data-i18n="hero.scroll">Scroll to explore</span>
           <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
         </a>
       </section>
@@ -200,13 +217,13 @@
         <div class="container">
           <div class="section-head reveal">
             <span class="section-tag"
-              ><i class="fa-solid fa-user" aria-hidden="true"></i> About
-              Me</span
+              ><i class="fa-solid fa-user" aria-hidden="true"></i>
+              <span data-i18n="about.tag">About Me</span></span
             >
-            <h2 class="section-title" id="aboutTitle">
+            <h2 class="section-title" id="aboutTitle" data-i18n-html="about.title">
               Get to Know <span class="gradient-text">Me</span>
             </h2>
-            <p class="section-desc">
+            <p class="section-desc" data-i18n="about.desc">
               A developer who enjoys clean interfaces, practical code and a
               smooth experience on every screen.
             </p>
@@ -214,17 +231,17 @@
 
           <div class="about-grid">
             <div class="about-text reveal">
-              <h3>
+              <h3 data-i18n-html="about.h3">
                 Turning ideas into real
                 <span class="gradient-text">web experiences.</span>
               </h3>
-              <p>
+              <p data-i18n="about.p1">
                 I'm Salah Ihlasa, a web developer focused on frontend
                 development with a growing backend skill set in PHP and MySQL. I
                 enjoy taking an idea from a simple sketch to a responsive,
                 working website.
               </p>
-              <p>
+              <p data-i18n="about.p2">
                 My current toolbox includes HTML5, CSS3, JavaScript, Bootstrap,
                 PHP, MySQL, Git and GitHub. I also build course projects and
                 small real-world systems to strengthen my development skills.
@@ -233,29 +250,29 @@
               <div class="check-list">
                 <div>
                   <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
-                  Clean, organized code
+                  <span data-i18n="about.c1">Clean, organized code</span>
                 </div>
                 <div>
                   <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
-                  Responsive on every screen
+                  <span data-i18n="about.c2">Responsive on every screen</span>
                 </div>
                 <div>
                   <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
-                  Semantic, accessible HTML
+                  <span data-i18n="about.c3">Semantic, accessible HTML</span>
                 </div>
                 <div>
                   <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
-                  Learn fast and improve continuously
+                  <span data-i18n="about.c4">Learn fast and improve continuously</span>
                 </div>
               </div>
 
               <div class="about-actions">
-                <a class="btn btn-primary" href="#contact">Contact Me</a>
+                <a class="btn btn-primary" href="#contact" data-i18n="about.contact">Contact Me</a>
                 <a
                   class="btn btn-soft"
                   href="assets/Salah_AlDen_Samir_Ramadan_Ihlasa_CV.pdf"
                   download
-                  >Download CV
+                  ><span data-i18n="about.cv">Download CV</span>
                   <i class="fa-solid fa-download" aria-hidden="true"></i
                 ></a>
               </div>
@@ -264,45 +281,41 @@
             <div class="info-stack reveal" style="--delay: 0.15s">
               <div class="info-card">
                 <div class="info-head">
-                  <span>Personal Info</span><i class="fa-solid fa-id-card"></i>
+                  <span data-i18n="info.title">Personal Info</span><i class="fa-solid fa-id-card"></i>
                 </div>
                 <div class="info-grid">
-<<<<<<< HEAD
                   <div>
-                    <small>Name</small><strong>>Salah Al-den Ihlasa</strong>
-                  </div>
-=======
-                  <div><small>Name</small><strong>>Salah Al-den Ihlasa</strong></div>
->>>>>>> 110570f (Initial commit)
-                  <div>
-                    <small>Role</small><strong>Web & Frontend Developer</strong>
+                    <small data-i18n="info.name">Name</small><strong data-i18n="info.nameV">Salah Al-den Ihlasa</strong>
                   </div>
                   <div>
-                    <small>Focus</small><strong>Front + Back PHP</strong>
+                    <small data-i18n="info.role">Role</small><strong data-i18n="info.roleV">Web &amp; Frontend Developer</strong>
                   </div>
                   <div>
-                    <small>Languages</small><strong>Arabic, English</strong>
+                    <small data-i18n="info.focus">Focus</small><strong data-i18n="info.focusV">Front + Back PHP</strong>
                   </div>
-                  <div><small>Goal</small><strong>Job / Freelance</strong></div>
                   <div>
-                    <small>Learning</small><strong>3–4 hours / day</strong>
+                    <small data-i18n="info.languages">Languages</small><strong data-i18n="info.languagesV">Arabic, English</strong>
+                  </div>
+                  <div><small data-i18n="info.goal">Goal</small><strong data-i18n="info.goalV">Job / Freelance</strong></div>
+                  <div>
+                    <small data-i18n="info.learning">Learning</small><strong data-i18n="info.learningV">3–4 hours / day</strong>
                   </div>
                 </div>
               </div>
 
               <div class="info-card">
                 <div class="info-head">
-                  <span>Education</span
+                  <span data-i18n="edu.title">Education</span
                   ><i class="fa-solid fa-graduation-cap"></i>
                 </div>
                 <div class="timeline-item">
                   <span class="timeline-dot"></span>
                   <div>
-                    <small>Current Learning Track</small>
-                    <strong>Web Design & Development</strong>
-                    <p>
+                    <small data-i18n="edu.track">Current Learning Track</small>
+                    <strong data-i18n="edu.trackV">Web Design &amp; Development</strong>
+                    <p data-i18n="edu.desc">
                       Interfaces, C#, Web Databases, JavaScript, Bootstrap, PHP
-                      & OOP.
+                      &amp; OOP.
                     </p>
                   </div>
                 </div>
@@ -313,8 +326,8 @@
                   <i class="fa-solid fa-terminal"></i>
                 </div>
                 <div>
-                  <strong>Build • Learn • Create</strong
-                  ><small>One project at a time.</small>
+                  <strong data-i18n="mini.title">Build • Learn • Create</strong
+                  ><small data-i18n="mini.sub">One project at a time.</small>
                 </div>
               </div>
             </div>
@@ -330,12 +343,13 @@
         <div class="container">
           <div class="section-head reveal">
             <span class="section-tag"
-              ><i class="fa-solid fa-bolt" aria-hidden="true"></i> Skills</span
+              ><i class="fa-solid fa-bolt" aria-hidden="true"></i>
+              <span data-i18n="skills.tag">Skills</span></span
             >
-            <h2 class="section-title" id="skillsTitle">
+            <h2 class="section-title" id="skillsTitle" data-i18n-html="skills.title">
               My Technical <span class="gradient-text">Skills</span>
             </h2>
-            <p class="section-desc">
+            <p class="section-desc" data-i18n="skills.desc">
               The tools and technologies I use to build, style and publish web
               projects.
             </p>
@@ -345,7 +359,7 @@
             <div class="skill-card reveal">
               <h3>
                 <span class="tl-icon"><i class="fa-solid fa-code"></i></span>
-                Front-End
+                <span data-i18n="skills.front">Front-End</span>
               </h3>
               <div class="skill">
                 <div class="skill-info"><span>HTML5</span><span>95%</span></div>
@@ -380,7 +394,7 @@
             <div class="skill-card reveal" style="--delay: 0.12s">
               <h3>
                 <span class="tl-icon"><i class="fa-solid fa-server"></i></span>
-                Back-End & Tools
+                <span data-i18n="skills.back">Back-End &amp; Tools</span>
               </h3>
               <div class="skill">
                 <div class="skill-info"><span>PHP</span><span>75%</span></div>
@@ -396,7 +410,7 @@
               </div>
               <div class="skill">
                 <div class="skill-info">
-                  <span>Git & GitHub</span><span>80%</span>
+                  <span>Git &amp; GitHub</span><span>80%</span>
                 </div>
                 <div class="skill-bar">
                   <span class="skill-fill" data-level="80"></span>
@@ -404,7 +418,7 @@
               </div>
               <div class="skill">
                 <div class="skill-info">
-                  <span>Responsive Design</span><span>92%</span>
+                  <span data-i18n="skills.responsive">Responsive Design</span><span>92%</span>
                 </div>
                 <div class="skill-bar">
                   <span class="skill-fill" data-level="92"></span>
@@ -429,7 +443,8 @@
             <span class="tool"><i class="fa-brands fa-git-alt"></i> Git</span>
             <span class="tool"><i class="fa-brands fa-github"></i> GitHub</span>
             <span class="tool"
-              ><i class="fa-solid fa-mobile-screen-button"></i> Responsive</span
+              ><i class="fa-solid fa-mobile-screen-button"></i>
+              <span data-i18n="tool.responsive">Responsive</span></span
             >
           </div>
         </div>
@@ -440,12 +455,12 @@
           <div class="section-head reveal">
             <span class="section-tag"
               ><i class="fa-solid fa-layer-group" aria-hidden="true"></i>
-              Services</span
+              <span data-i18n="services.tag">Services</span></span
             >
-            <h2 class="section-title" id="servicesTitle">
+            <h2 class="section-title" id="servicesTitle" data-i18n-html="services.title">
               How Can I <span class="gradient-text">Help You?</span>
             </h2>
-            <p class="section-desc">
+            <p class="section-desc" data-i18n="services.desc">
               Web services focused on clear UI, responsive layouts and practical
               functionality.
             </p>
@@ -457,8 +472,8 @@
               <div class="service-icon">
                 <i class="fa-solid fa-laptop-code"></i>
               </div>
-              <h3>Website Development</h3>
-              <p>
+              <h3 data-i18n="srv1.t">Website Development</h3>
+              <p data-i18n="srv1.p">
                 Responsive business, portfolio and landing pages built with
                 clean HTML, CSS and JavaScript.
               </p>
@@ -468,8 +483,8 @@
               <div class="service-icon">
                 <i class="fa-solid fa-pen-ruler"></i>
               </div>
-              <h3>Design to Code</h3>
-              <p>
+              <h3 data-i18n="srv2.t">Design to Code</h3>
+              <p data-i18n="srv2.p">
                 Turning a visual design into a real page with accurate spacing,
                 hierarchy and responsive behavior.
               </p>
@@ -479,8 +494,8 @@
               <div class="service-icon">
                 <i class="fa-solid fa-mobile-screen"></i>
               </div>
-              <h3>Responsive Design</h3>
-              <p>
+              <h3 data-i18n="srv3.t">Responsive Design</h3>
+              <p data-i18n="srv3.p">
                 Layouts that adapt smoothly to phones, tablets, laptops and
                 large screens.
               </p>
@@ -490,8 +505,8 @@
               <div class="service-icon">
                 <i class="fa-solid fa-database"></i>
               </div>
-              <h3>PHP & MySQL Pages</h3>
-              <p>
+              <h3 data-i18n="srv4.t">PHP &amp; MySQL Pages</h3>
+              <p data-i18n="srv4.p">
                 Forms, authentication pages and simple dashboards connected to
                 databases with PHP.
               </p>
@@ -501,8 +516,8 @@
               <div class="service-icon">
                 <i class="fa-solid fa-wand-magic-sparkles"></i>
               </div>
-              <h3>Interactive UI</h3>
-              <p>
+              <h3 data-i18n="srv5.t">Interactive UI</h3>
+              <p data-i18n="srv5.p">
                 Useful JavaScript interactions, scroll reveals, filters, menus,
                 typing effects and UI feedback.
               </p>
@@ -512,8 +527,8 @@
               <div class="service-icon">
                 <i class="fa-solid fa-gauge-high"></i>
               </div>
-              <h3>Speed & SEO Basics</h3>
-              <p>
+              <h3 data-i18n="srv6.t">Speed &amp; SEO Basics</h3>
+              <p data-i18n="srv6.p">
                 Semantic HTML, clean structure, lighter pages and useful
                 metadata for search visibility.
               </p>
@@ -531,12 +546,12 @@
           <div class="section-head reveal">
             <span class="section-tag"
               ><i class="fa-solid fa-briefcase" aria-hidden="true"></i>
-              Portfolio</span
+              <span data-i18n="projects.tag">Portfolio</span></span
             >
-            <h2 class="section-title" id="projectsTitle">
+            <h2 class="section-title" id="projectsTitle" data-i18n-html="projects.title">
               Projects I've <span class="gradient-text">Built</span>
             </h2>
-            <p class="section-desc">
+            <p class="section-desc" data-i18n="projects.desc">
               A selection of academic and personal web projects.
             </p>
           </div>
@@ -546,16 +561,16 @@
             role="tablist"
             aria-label="Project filters"
           >
-            <button class="filter-btn active" type="button" data-filter="all">
+            <button class="filter-btn active" type="button" data-filter="all" data-i18n="filter.all">
               All
             </button>
-            <button class="filter-btn" type="button" data-filter="websites">
+            <button class="filter-btn" type="button" data-filter="websites" data-i18n="filter.web">
               Websites
             </button>
-            <button class="filter-btn" type="button" data-filter="dashboards">
+            <button class="filter-btn" type="button" data-filter="dashboards" data-i18n="filter.dash">
               Dashboards
             </button>
-            <button class="filter-btn" type="button" data-filter="apps">
+            <button class="filter-btn" type="button" data-filter="apps" data-i18n="filter.apps">
               Web Apps
             </button>
           </div>
@@ -564,13 +579,10 @@
             <article class="project-card reveal" data-category="websites">
               <div class="project-media">
                 <img
-<<<<<<< HEAD
                   src="images/hero.png"
-=======
-                  src="images/project-smilecare.svg"
->>>>>>> 110570f (Initial commit)
                   alt="SmileCare project preview"
-                /><span class="project-badge">Website</span>
+                  data-i18n-alt="proj1.alt"
+                /><span class="project-badge" data-i18n="badge.web">Website</span>
               </div>
               <div class="project-body">
                 <div class="project-tech">
@@ -578,13 +590,13 @@
                   ><span>MySQL</span>
                 </div>
                 <h3>SmileCare Dental</h3>
-                <p>
+                <p data-i18n="proj1.p">
                   Dental appointment website with service selection, booking
                   form and database connection.
                 </p>
                 <div class="project-links">
-                  <a href="#contact"
-                    >Live Demo
+                  <a href="https://salahahlasa69-eng.github.io/-SmileCare/"
+                    ><span data-i18n="proj.demo">Live Demo</span>
                     <i class="fa-solid fa-arrow-up-right-from-square"></i></a
                   ><a href="#" aria-label="SmileCare code"
                     ><i class="fa-brands fa-github"></i
@@ -600,33 +612,26 @@
             >
               <div class="project-media">
                 <img
-<<<<<<< HEAD
                   src="images/‫نظام إدارة الطوارئ.png"
-=======
-                  src="images/project-training.svg"
->>>>>>> 110570f (Initial commit)
-                  alt="Training management dashboard preview"
-                /><span class="project-badge">Dashboard</span>
+                  alt="Smart City dashboard preview"
+                  data-i18n-alt="proj2.alt"
+                /><span class="project-badge" data-i18n="badge.dash">Dashboard</span>
               </div>
               <div class="project-body">
                 <div class="project-tech">
                   <span>PHP</span><span>OOP</span><span>Sessions</span
                   ><span>MySQL</span>
                 </div>
-<<<<<<< HEAD
-                <h3>Smart City System</h3>
-=======
-                <h3>Field Training Management</h3>
->>>>>>> 110570f (Initial commit)
-                <p>
+                <h3 data-i18n="proj2.t">Smart City System</h3>
+                <p data-i18n="proj2.p">
                   Management dashboard concept for students, supervisors,
                   reports, visits and system data.
                 </p>
                 <div class="project-links">
                   <a href="#contact"
-                    >Preview
+                    ><span data-i18n="proj.preview">Preview</span>
                     <i class="fa-solid fa-arrow-up-right-from-square"></i></a
-                  ><a href="#" aria-label="Training project code"
+                  ><a href="#" aria-label="Smart City code"
                     ><i class="fa-brands fa-github"></i
                   ></a>
                 </div>
@@ -640,30 +645,23 @@
             >
               <div class="project-media">
                 <img
-<<<<<<< HEAD
                   src="images/متجر رحال للأحذية الرياضية.png"
-=======
-                  src="images/project-employees.svg"
->>>>>>> 110570f (Initial commit)
                   alt="Employee management dashboard preview"
-                /><span class="project-badge">Dashboard</span>
+                  data-i18n-alt="proj3.alt"
+                /><span class="project-badge" data-i18n="badge.dash">Dashboard</span>
               </div>
               <div class="project-body">
                 <div class="project-tech">
                   <span>PHP</span><span>Sessions</span><span>CRUD</span>
                 </div>
-<<<<<<< HEAD
-                <h3>Rihal Shoes</h3>
-=======
-                <h3>Employee Management</h3>
->>>>>>> 110570f (Initial commit)
-                <p>
+                <h3 data-i18n="proj3.t">Rihal Shoes</h3>
+                <p data-i18n="proj3.p">
                   Employee dashboard with add, list, edit, delete and search
                   interactions built around PHP sessions.
                 </p>
                 <div class="project-links">
                   <a href="#contact"
-                    >Preview
+                    ><span data-i18n="proj.preview">Preview</span>
                     <i class="fa-solid fa-arrow-up-right-from-square"></i></a
                   ><a href="#" aria-label="Employee project code"
                     ><i class="fa-brands fa-github"></i
@@ -675,35 +673,47 @@
             <article
               class="project-card reveal"
               style="--delay: 0.3s"
-              data-category="apps"
+              data-category="websites"
             >
               <div class="project-media">
                 <img
-                  src="images/project-portfolio.svg"
-                  alt="Personal portfolio project preview"
-                /><span class="project-badge">Web App</span>
+                  src="images/site_overview.png"
+                  alt="Family census system preview"
+                  data-i18n-alt="proj4.alt"
+                  loading="lazy"
+                /><span class="project-badge" data-i18n="badge.web">Website</span>
               </div>
               <div class="project-body">
                 <div class="project-tech">
-                  <span>HTML</span><span>CSS</span><span>JavaScript</span>
+                  <span>PHP</span><span>MySQL</span><span>CRUD</span
+                  ><span>Auth</span>
                 </div>
-                <h3>Personal Portfolio</h3>
-                <p>
-                  Responsive portfolio withcd dark mode, animated sections,
-                  project filters and interactive navigation.
+                <h3 data-i18n="proj4.t">Family Census System</h3>
+                <p data-i18n="proj4.p">
+                  Manage families and individuals: add, edit and delete, with
+                  filters by age, gender, disability and school, and separate
+                  permissions for the admin and the family head.
                 </p>
                 <div class="project-links">
-                  <a href="#home"
-                    >Live Demo
-                    <i class="fa-solid fa-arrow-up-right-from-square"></i></a
-                  ><a href="#" aria-label="Portfolio code"
+                  <a
+                    href="https://YOUR-LIVE-LINK"
+                    target="_blank"
+                    rel="noopener"
+                    ><span data-i18n="proj.demo">Live Demo</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i
+                  ></a>
+                  <a
+                    href="https://github.com/salahahlasa69-eng/REPO"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Family census code"
                     ><i class="fa-brands fa-github"></i
                   ></a>
                 </div>
               </div>
             </article>
           </div>
-          <p class="projects-empty" id="projectsEmpty" hidden>
+          <p class="projects-empty" id="projectsEmpty" hidden data-i18n="projects.empty">
             No projects in this category yet — more are coming soon.
           </p>
         </div>
@@ -714,12 +724,12 @@
           <div class="section-head reveal">
             <span class="section-tag"
               ><i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
-              Contact</span
+              <span data-i18n="contact.tag">Contact</span></span
             >
-            <h2 class="section-title" id="contactTitle">
+            <h2 class="section-title" id="contactTitle" data-i18n-html="contact.title">
               Let's Build Your Next <span class="gradient-text">Project</span>
             </h2>
-            <p class="section-desc">
+            <p class="section-desc" data-i18n="contact.desc">
               Have an idea, a project or a job opportunity? Send a message and
               I'll get back to you.
             </p>
@@ -728,19 +738,18 @@
           <div class="contact-grid">
             <div class="contact-info reveal">
               <div class="contact-intro">
-                <h3>Let's talk 👋</h3>
-                <p>
+                <h3 data-i18n="contact.helloTitle">Let's talk 👋</h3>
+                <p data-i18n="contact.helloText">
                   Whether it is a new project, a question or just a hello, you
                   can reach me through these channels.
                 </p>
               </div>
-              <a class="contact-item" href="mailto:your-salahahlasa69@gmail.com"
+              <a class="contact-item" href="mailto:salahahlasa69@gmail.com"
                 ><span class="ci-icon"
                   ><i class="fa-solid fa-envelope"></i
                 ></span>
                 <div>
-                  <small>Email</small
-                  ><strong>your-salahahlasa69@gmail.com</strong>
+                  <small data-i18n="contact.email">Email</small><strong>salahahlasa69@gmail.com</strong>
                 </div></a
               >
               <a
@@ -752,13 +761,13 @@
                   ><i class="fa-brands fa-whatsapp"></i
                 ></span>
                 <div>
-                  <small>WhatsApp / Phone</small
+                  <small data-i18n="contact.phone">WhatsApp / Phone</small
                   ><strong>+972 59 507 6736</strong>
                 </div></a
               >
               <a
                 class="contact-item"
-                href="https://github.com/"
+                href="https://github.com/salahahlasa69-eng"
                 target="_blank"
                 rel="noopener"
                 ><span class="ci-icon"
@@ -766,16 +775,20 @@
                 ></span>
                 <div>
                   <small>GitHub</small
-                  ><strong>https://github.com/salahahlasa69-eng</strong>
+                  ><strong>github.com/salahahlasa69-eng</strong>
                 </div></a
               >
-              <a class="contact-item" href="#"
+              <a
+                class="contact-item"
+                href="https://www.linkedin.com/in/progr-salah-alden-863206400"
+                target="_blank"
+                rel="noopener"
                 ><span class="ci-icon"
                   ><i class="fa-brands fa-linkedin-in"></i
                 ></span>
                 <div>
                   <small>LinkedIn</small
-                  ><strong>linkedin.com/in/yourusername</strong>
+                  ><strong>linkedin.com/in/progr-salah-alden-863206400</strong>
                 </div></a
               >
               <div class="contact-item">
@@ -783,7 +796,7 @@
                   ><i class="fa-solid fa-location-dot"></i
                 ></span>
                 <div>
-                  <small>Location</small><strong>Gaza, Palestine</strong>
+                  <small data-i18n="contact.location">Location</small><strong data-i18n="contact.locationV">Gaza, Palestine</strong>
                 </div>
               </div>
             </div>
@@ -792,12 +805,7 @@
               class="contact-form reveal"
               style="--delay: 0.15s"
               id="contactForm"
-<<<<<<< HEAD
-              action="https://formsubmit.co/your-real-salahahlasa69@gmail.com"
-              method="POST"
-            >
-=======
-              action="https://formsubmit.co/your-salahahlasa69@gmail.com"
+              action="https://formsubmit.co/si424449551@gmail.com"
               method="POST"
             >
               <input
@@ -805,7 +813,6 @@
                 name="_subject"
                 value="New portfolio contact — Salah Ihlasa"
               />
->>>>>>> 110570f (Initial commit)
               <input type="hidden" name="_captcha" value="false" />
               <input
                 type="text"
@@ -817,17 +824,18 @@
               />
               <div class="form-row">
                 <div class="form-group">
-                  <label for="name">Full Name</label
+                  <label for="name" data-i18n="form.name">Full Name</label
                   ><input
                     id="name"
                     name="name"
                     type="text"
                     placeholder="Your name"
+                    data-i18n-placeholder="form.namePh"
                     required
                   />
                 </div>
                 <div class="form-group">
-                  <label for="email">Email</label
+                  <label for="email" data-i18n="form.email">Email</label
                   ><input
                     id="email"
                     name="email"
@@ -838,31 +846,33 @@
                 </div>
               </div>
               <div class="form-group">
-                <label for="subject">Subject</label
+                <label for="subject" data-i18n="form.subject">Subject</label
                 ><input
                   id="subject"
                   name="subject"
                   type="text"
                   placeholder="What is this about?"
+                  data-i18n-placeholder="form.subjectPh"
                   required
                 />
               </div>
               <div class="form-group">
-                <label for="message">Message</label
+                <label for="message" data-i18n="form.message">Message</label
                 ><textarea
                   id="message"
                   name="message"
                   rows="6"
                   placeholder="Tell me about your project..."
+                  data-i18n-placeholder="form.messagePh"
                   required
                 ></textarea>
               </div>
               <button class="btn btn-primary submit-btn" type="submit">
-                Send Message <i class="fa-solid fa-paper-plane"></i>
+                <span data-i18n="form.send">Send Message</span> <i class="fa-solid fa-paper-plane"></i>
               </button>
               <p class="form-note">
-                <i class="fa-solid fa-circle-info"></i> Replace the email/links
-                above with your real contact details before publishing.
+                <i class="fa-solid fa-circle-info"></i>
+                <span data-i18n="form.note">First submission? Confirm the activation email sent by FormSubmit to the recipient address.</span>
               </p>
             </form>
           </div>
@@ -874,11 +884,27 @@
       <div class="container footer-inner">
         <div>
           <a class="logo" href="#home">Salah<span>.</span></a>
-          <p>Web & Frontend Developer — Gaza, Palestine</p>
+          <p data-i18n="footer.role">Web &amp; Frontend Developer — Gaza, Palestine</p>
         </div>
         <div class="footer-links">
-          <a href="#about">About</a><a href="#skills">Skills</a
-          ><a href="#services">Services</a><a href="#projects">Work</a
-          ><a href="#contact">Contact</a>
+          <a href="#about" data-i18n="nav.about">About</a><a href="#skills" data-i18n="nav.skills">Skills</a
+          ><a href="#services" data-i18n="nav.services">Services</a><a href="#projects" data-i18n="nav.work">Work</a
+          ><a href="#contact" data-i18n="nav.contact">Contact</a>
         </div>
-        <p>© <span id="year"></span> Salah Ihlasa. All rights reserved.</p>
+        <p data-i18n-html="footer.rights">© <span id="year"></span> Salah Ihlasa. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <button
+      class="back-top"
+      id="backTop"
+      type="button"
+      aria-label="Back to top"
+    >
+      <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,8 +1,6 @@
-<<<<<<< HEAD
 # Salah-Portfolio
-My Personal Portfolio Website
-=======
-# Salah Portfolio
+
+My personal portfolio website.
 
 A responsive portfolio built with plain HTML, CSS and JavaScript.
 
@@ -14,15 +12,9 @@ A responsive portfolio built with plain HTML, CSS and JavaScript.
 - `assets/` — put your real `cv.pdf` here before publishing
 
 ## Before publishing
-Replace the placeholder contact details in `index.html`:
-- `your-email@example.com`
-- `+970 00 000 0000`
-- `github.com/yourusername`
-- `linkedin.com/in/yourusername`
-- FormSubmit action: `https://formsubmit.co/your-email@example.com`
+Before publishing, verify all contact details in `index.html` and replace any remaining placeholders.
 
-Then add your real CV as `assets/cv.pdf`.
+The CV is stored in `assets/Salah_AlDen_Samir_Ramadan_Ihlasa_CV.pdf`.
 
 ## Run locally
 Open the folder with VS Code and run it with Live Server. The site also works by opening `index.html` directly, except the contact form needs a web server to submit to FormSubmit.
->>>>>>> 110570f (Initial commit)
