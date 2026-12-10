@@ -95,8 +95,10 @@ document.addEventListener('DOMContentLoaded', () => {
       'filter.web': 'Websites',
       'filter.dash': 'Dashboards',
       'filter.apps': 'Web Apps',
+      'filter.sys': 'Systems',
       'badge.web': 'Website',
       'badge.dash': 'Dashboard',
+      'badge.sys': 'System',
       'proj1.alt': 'SmileCare project preview',
       'proj1.p': 'Dental appointment website with service selection, booking form and database connection.',
       'proj2.alt': 'Smart City dashboard preview',
@@ -132,7 +134,7 @@ document.addEventListener('DOMContentLoaded', () => {
       'footer.role': 'Web & Frontend Developer — Gaza, Palestine',
       'footer.rights': '© <span id="year"></span> Salah Ihlasa. All rights reserved.',
       'toast.missing': 'The contact email address is missing.',
-      'toast.sent': 'Your email app should open. Review the message and press Send.'
+      'toast.sent': 'Sending your message through the contact form.'
     },
     ar: {
       'meta.title': ' صلاح الدين سمير احلاسة | مطوّر ويب',
@@ -215,17 +217,18 @@ document.addEventListener('DOMContentLoaded', () => {
       'filter.all': 'الكل',
       'filter.web': 'مواقع',
       'filter.dash': 'لوحات تحكم',
-      'filter.apps': 'تطبيقات ويب',
+      'filter.sys': 'نظام',
       'badge.web': 'موقع',
       'badge.dash': 'لوحة تحكم',
+      'badge.dash': 'نظام',
       'proj1.alt': 'معاينة مشروع SmileCare',
       'proj1.p': 'موقع لحجز مواعيد طب الأسنان مع اختيار الخدمات ونموذج حجز واتصال بقاعدة البيانات.',
       'proj2.alt': 'معاينة لوحة المدينة الذكية',
       'proj2.t': 'نظام المدينة الذكية',
-      'proj2.p': 'فكرة لوحة إدارة للطلاب والمشرفين والتقارير والزيارات وبيانات النظام.',
+      'proj2.p': 'فكرة لوحة إدارة الطوارئ والبلاغات في المدينة من حذف وإضافة بلاغ وتقارير وحالات البلاغ.',
       'proj3.alt': 'معاينة لوحة إدارة الموظفين',
       'proj3.t': 'رحال للأحذية',
-      'proj3.p': 'لوحة موظفين مع إضافة وعرض وتعديل وحذف وبحث، مبنية على جلسات PHP.',
+      'proj3.p': 'متجر لعرض وبيع الاحذية.',
       'proj4.alt': 'لقطة من نظام حصر بيانات الأسر',
       'proj4.t': 'نظام حصر بيانات الأسر',
       'proj4.p': 'إدارة الأسر والأفراد: إضافة وتعديل وحذف، مع فلترة حسب العمر والجنس والإعاقة والمدرسة، وصلاحيات منفصلة للمدير ولرب الأسرة.',
@@ -253,7 +256,7 @@ document.addEventListener('DOMContentLoaded', () => {
       'footer.role': 'مطوّر ويب وواجهات أمامية — غزة، فلسطين',
       'footer.rights': '© <span id="year"></span> صلاح إحلاسة. جميع الحقوق محفوظة.',
       'toast.missing': 'عنوان البريد الإلكتروني غير موجود.',
-      'toast.sent': 'يجب أن يفتح تطبيق البريد. راجع الرسالة واضغط إرسال.'
+      'toast.sent': 'جارٍ إرسال رسالتك عبر نموذج التواصل.'
     }
   };
 
@@ -468,7 +471,7 @@ document.addEventListener('DOMContentLoaded', () => {
     avatarWrap.addEventListener('pointerleave', () => { avatar.style.transform = ''; });
   }
 
-  // Contact form opens a prefilled message in the visitor's email app.
+  // Contact form feedback — FormSubmit remains the submit destination.
   const form = document.getElementById('contactForm');
   const toast = document.getElementById('toast');
   let toastTimer;
@@ -481,27 +484,25 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   form?.addEventListener('submit', (e) => {
-    e.preventDefault();
-
     const honeypot = form.querySelector('[name="_honey"]');
     if (honeypot?.value) {
+      e.preventDefault();
       form.reset();
       return;
     }
 
-    const recipient = form.getAttribute('action')?.replace(/^mailto:/i, '');
-    const name = form.querySelector('[name="name"]').value.trim();
-    const email = form.querySelector('[name="email"]').value.trim();
-    const subject = form.querySelector('[name="subject"]').value.replace(/[\r\n]+/g, ' ').trim();
-    const message = form.querySelector('[name="message"]').value.trim();
-
-    if (!recipient) {
+    const endpoint = form.getAttribute('action') || '';
+    if (!endpoint || endpoint.includes('YOUR-') || endpoint.includes('example')) {
+      e.preventDefault();
       showToast(T[currentLang]['toast.missing'], true);
       return;
     }
 
-    const body = `Name: ${name}\nEmail: ${email}\n\n${message}`;
-    window.location.href = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const submit = form.querySelector('.submit-btn');
+    if (submit) {
+      submit.disabled = true;
+      submit.innerHTML = 'Sending...';
+    }
     showToast(T[currentLang]['toast.sent']);
   });
 });
